@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rradha +</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+<style>
+  /* Layout: kryefaqe me bilet live si element qendror; pamje të tjera në të njëjtën faqe me hash.
+     Paleta: bojë e thellë blu, gri e ftohtë, e kuqe bilete si e vetmja theks. */
+  :root {
+    --bg: #F0F3F8;
+    --card: #FFFFFF;
+    --ink: #0D1A2D;
+    --muted: #58657A;
+    --line: #DCE2EC;
+    --bar: #B9C4D6;
+    --accent: #D42A20;
+    --accent-strong: #B21E16;
+    --accent-fg: #FFFFFF;
+    --accent-soft: #FDE9E7;
+    --deep: #0D1A2D;
+    --deep-fg: #F0F3F8;
+    --good: #17835A;
+    --good-soft: #DFF3E9;
+    --f-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+    --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --r: 16px;
+    --gl: max(16px, env(safe-area-inset-left, 0px));
+    --gr: max(16px, env(safe-area-inset-right, 0px));
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0A111B; --card: #121B29; --ink: #E9EEF6; --muted: #92A0B5; --line: #223048;
+      --bar: #2F3E58; --accent: #FF5A4D; --accent-strong: #FF7A6F; --accent-fg: #1B0907;
+      --accent-soft: #2A1513; --deep: #1A2639; --deep-fg: #EEF2F8; --good: #3FCB8F; --good-soft: #12261E;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0A111B; --card: #121B29; --ink: #E9EEF6; --muted: #92A0B5; --line: #223048;
+    --bar: #2F3E58; --accent: #FF5A4D; --accent-strong: #FF7A6F; --accent-fg: #1B0907;
+    --accent-soft: #2A1513; --deep: #1A2639; --deep-fg: #EEF2F8; --good: #3FCB8F; --good-soft: #12261E;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.5;
+    padding-block: 0 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    background: var(--bg); z-index: 50;
+  }
+  h1, h2, h3, h4 { font-family: var(--f-display); margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1080px; margin-inline: auto; }
+  .view { display: block; }
+  .k { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- Header dhe navigimi ---------- */
+  .top {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    margin-left: calc(-1 * var(--gl)); margin-right: calc(-1 * var(--gr));
+    padding: 12px var(--gr) 12px var(--gl);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-in { max-width: 1080px; margin-inline: auto; display: flex; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand svg { width: 36px; height: 36px; flex: none; }
+  .word { font-family: var(--f-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.03em; }
+  .word b { color: var(--accent); font-weight: 800; }
+  .nav { display: flex; gap: 4px; margin-left: auto; }
+  .nav a {
+    position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+    color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.92rem;
+  }
+  .nav a svg { width: 18px; height: 18px; }
+  .nav a:hover { color: var(--ink); }
+  .nav a[aria-current="page"] { color: var(--ink); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+  .nb, .bn {
+    min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--accent-fg);
+    font-size: 0.7rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .bell { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); border: 1px solid var(--line); background: var(--card); }
+  .bell svg { width: 20px; height: 20px; }
+  .bell .bn { position: absolute; top: -4px; right: -4px; }
+  .motto { display: none; font-size: 0.85rem; color: var(--muted); }
+  @media (min-width: 1000px) { .motto { display: block; } }
+
+  @media (max-width: 760px) {
+    .nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; gap: 0;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--card); border-top: 1px solid var(--line);
+      padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+    }
+    .nav a { flex-direction: column; gap: 2px; font-size: 0.72rem; padding: 6px 2px; border-radius: 10px; }
+    .nav a[aria-current="page"] { box-shadow: none; background: var(--accent-soft); color: var(--accent); }
+    .nav .nb { position: absolute; top: 2px; right: calc(50% - 22px); }
+    .bell { margin-left: auto; }
+    body { padding-bottom: 96px; }
+  }
+  @media (min-width: 761px) { .bell { display: none; } }
+
+  /* ---------- Butona ---------- */
+  .btn {
+    font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 10px 18px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink);
+  }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  .btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .btn.quiet { background: transparent; border-color: transparent; color: var(--muted); }
+  .btn.quiet:hover { color: var(--ink); }
+  .btn[disabled] { opacity: 0.55; cursor: default; }
+  .btn.block { width: 100%; }
+  .lock { font-size: 0.68rem; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; padding: 3px 10px;
+    border-radius: 999px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); white-space: nowrap;
+  }
+  .pill.go { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  .pill.ok { background: var(--good-soft); border-color: transparent; color: var(--good); }
+  .pill.ok::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+
+  /* ---------- Hero ---------- */
+  .hero { display: grid; gap: 40px; padding-block: 48px 24px; align-items: center; }
+  @media (min-width: 900px) { .hero { grid-template-columns: 1.1fr 0.9fr; padding-block: 72px 32px; } }
+  .eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .hero h1 { font-size: clamp(2.7rem, 8vw, 5rem); line-height: 0.98; font-weight: 800; margin-top: 14px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 1.1rem; color: var(--muted); max-width: 52ch; margin-top: 18px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .queueline { display: flex; align-items: center; gap: 8px; margin-top: 36px; }
+  .queueline i { width: 14px; height: 14px; border-radius: 50%; background: var(--bar); flex: none; }
+  .queueline i:nth-child(n+8) { opacity: 0.5; }
+  .queueline .desk { width: 8px; height: 30px; border-radius: 3px; background: var(--ink); }
+  .queueline .plus { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .queueline i { animation: slide 3.6s ease-in-out infinite; }
+    .queueline i:nth-child(2) { animation-delay: .1s } .queueline i:nth-child(3) { animation-delay: .2s }
+    .queueline i:nth-child(4) { animation-delay: .3s } .queueline i:nth-child(5) { animation-delay: .4s }
+    @keyframes slide { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(6px) } }
+  }
+
+  .demo-note { margin-top: 14px; font-size: 0.85rem; }
+  .bubble {
+    display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 14px; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--line); opacity: 0.55;
+  }
+  .bubble.on { opacity: 1; border-color: var(--accent); box-shadow: 0 8px 24px -12px var(--accent); }
+  .bubble svg { width: 32px; height: 32px; flex: none; }
+  .bubble b { display: block; font-size: 0.9rem; }
+  .bubble span { font-size: 0.88rem; color: var(--muted); }
+
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-block: 1px solid var(--line); margin-top: 24px; }
+  .strip > div { padding: 18px 8px 18px 0; min-width: 0; }
+  .strip > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+  .strip .n { font-family: var(--f-mono); font-weight: 600; font-size: clamp(1.4rem, 4.5vw, 2.1rem); display: block; }
+  .strip .l { font-size: 0.82rem; color: var(--muted); }
+
+  /* ---------- Bileta ---------- */
+  .ticket {
+    --stub: 108px; position: relative; display: grid; grid-template-columns: 1fr var(--stub);
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+  }
+  .ticket::before, .ticket::after {
+    content: ""; position: absolute; right: calc(var(--stub) - 9px); width: 18px; height: 18px; border-radius: 50%; background: var(--bg); z-index: 1;
+  }
+  .ticket::before { top: -10px; } .ticket::after { bottom: -10px; }
+  .ticket .main { padding: 20px 18px; min-width: 0; }
+  .ticket .stub {
+    border-left: 2px dashed var(--line); padding: 16px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px;
+    background: var(--deep); color: var(--deep-fg); border-radius: 0 calc(var(--r) - 1px) calc(var(--r) - 1px) 0;
+  }
+  .ticket .stub .k { color: color-mix(in srgb, var(--deep-fg) 65%, transparent); font-size: 0.62rem; }
+  .ticket .stub .num { font-family: var(--f-mono); font-size: 1.45rem; font-weight: 600; letter-spacing: -0.02em; }
+  .ticket .stub .ctr { font-size: 0.78rem; font-weight: 600; min-height: 1.2em; }
+  .ticket.called { border-color: var(--accent); box-shadow: 0 10px 30px -16px var(--accent); }
+  .ticket.called .stub { background: var(--accent); color: var(--accent-fg); }
+  .ticket.called .stub .k { color: inherit; opacity: 0.8; }
+  .t-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .t-head h3 { font-size: 1.2rem; }
+  .t-head p { font-size: 0.88rem; }
+  .t-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .t-stats > div { min-width: 0; }
+  .t-stats .v { display: block; font-family: var(--f-display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; white-space: nowrap; }
+  .t-stats .v.mono { font-family: var(--f-mono); font-weight: 600; font-size: 1.05rem; padding-top: 3px; }
+
+  .track { display: flex; align-items: center; gap: 6px; margin-top: 18px; height: 30px; overflow: hidden; }
+  .track .desk { width: 7px; height: 26px; border-radius: 3px; background: var(--ink); flex: none; }
+  .track .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--bar); flex: none; }
+  .track .more { font-size: 0.75rem; color: var(--muted); font-family: var(--f-mono); }
+  .track .you { margin-left: 4px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-size: 0.75rem; font-weight: 700; }
+
+  .ctl { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); display: grid; gap: 12px; }
+  .rng { font-size: 0.9rem; }
+  .rng b { color: var(--accent); font-family: var(--f-mono); }
+  .ctl input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+    font-size: 0.85rem; font-weight: 600; cursor: pointer; background: var(--bg); color: var(--muted);
+  }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip:has(input:checked) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip small { font-weight: 500; opacity: 0.8; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .callout { margin-top: 18px; padding: 16px; border-radius: 12px; background: var(--accent-soft); display: grid; gap: 2px; }
+  .callout strong { font-family: var(--f-display); font-size: 1.4rem; color: var(--accent); }
+  .callout span { color: var(--muted); font-size: 0.9rem; }
+  .callout + .actions { margin-top: 14px; }
+
+  /* ---------- Seksione ---------- */
+  .sec { padding-top: 72px; }
+  .sec-head { display: grid; gap: 10px; margin-bottom: 28px; padding-top: 36px; }
+  .sec-head h2, .sec > h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.05; font-weight: 800; }
+
+  .insts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-top: 24px; }
+  .inst { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 14px; align-content: start; }
+  .inst header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .inst h3 { font-size: 1.15rem; }
+  .inst header p { font-size: 0.85rem; }
+  .inst-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .inst-stats .v { font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; display: block; line-height: 1.2; }
+  select, .sel {
+    font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; width: 100%;
+  }
+
+  .steps { display: grid; gap: 0; margin-top: 24px; }
+  @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+  .step { padding-top: 18px; border-top: 2px solid var(--ink); display: grid; gap: 8px; align-content: start; }
+  .steps .step + .step { margin-top: 24px; }
+  @media (min-width: 800px) { .steps .step + .step { margin-top: 0; } }
+  .step .no { font-family: var(--f-mono); font-weight: 600; color: var(--accent); }
+  .step h3 { font-size: 1.25rem; }
+  .step p { color: var(--muted); }
+
+  .feat-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 900px) { .feat-grid { grid-template-columns: 1fr 1fr; } }
+  .feat-list { display: grid; gap: 22px; margin-top: 24px; padding: 0; list-style: none; }
+  .feat-list li { display: grid; gap: 4px; padding-left: 18px; border-left: 3px solid var(--accent); }
+  .feat-list b { font-family: var(--f-display); font-size: 1.1rem; }
+  .feat-list span { color: var(--muted); }
+  .phone {
+    background: var(--deep); border-radius: 36px; padding: 40px 16px 28px; display: grid; gap: 10px; max-width: 340px; width: 100%; justify-self: center;
+    border: 6px solid color-mix(in srgb, var(--deep) 70%, var(--line));
+  }
+  .push { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: start; background: color-mix(in srgb, var(--deep-fg) 10%, var(--deep)); color: var(--deep-fg); padding: 12px; border-radius: 16px; }
+  .push svg { width: 30px; height: 30px; }
+  .push b { display: block; font-size: 0.85rem; }
+  .push span { font-size: 0.82rem; opacity: 0.8; }
+  .push time { font-size: 0.7rem; opacity: 0.6; font-family: var(--f-mono); }
+
+  footer { margin-top: 88px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.85rem; color: var(--muted); }
+
+  /* ---------- Rradhët ---------- */
+  .two { display: grid; gap: 28px; align-items: start; }
+  @media (min-width: 960px) { .two { grid-template-columns: 1.25fr 1fr; } }
+  .stack { display: grid; gap: 22px; }
+  .empty { padding: 36px 20px; text-align: center; border: 1.5px dashed var(--line); border-radius: var(--r); display: grid; gap: 14px; justify-items: center; }
+  .empty h3 { font-size: 1.3rem; }
+  .wallet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+  .wallet > div { padding: 16px 14px; min-width: 0; }
+  .wallet > div + div { border-left: 1px solid var(--line); }
+  .wallet .n { font-family: var(--f-mono); font-weight: 600; font-size: 1.25rem; display: block; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; }
+  .panel h4, .panel figcaption { font-size: 1rem; font-weight: 700; font-family: var(--f-display); margin-bottom: 12px; }
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .note { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .note:first-child { border-top: 0; padding-top: 0; }
+  .note .ic { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+  .note .ic svg { width: 17px; height: 17px; }
+  .note b { display: block; font-size: 0.95rem; }
+  .note p { font-size: 0.88rem; color: var(--muted); }
+  .note .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; font-size: 0.75rem; color: var(--muted); }
+  .note .meta .pill { padding: 1px 8px; font-weight: 600; }
+  .head-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .head-row h3 { font-size: 1.3rem; }
+
+  /* ---------- Planet ---------- */
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+  .seg button { font: inherit; font-weight: 600; font-size: 0.9rem; border: 0; background: transparent; color: var(--muted); padding: 8px 16px; border-radius: 999px; cursor: pointer; min-height: 40px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .seg small { opacity: 0.8; font-weight: 600; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; align-items: stretch; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: grid; gap: 12px; align-content: start; grid-template-rows: auto auto auto auto 1fr auto; }
+  .plan.hot { border: 2px solid var(--accent); }
+  .plan h3 { font-size: 1.35rem; }
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .price { display: flex; align-items: baseline; gap: 6px; }
+  .price .amt { font-family: var(--f-display); font-weight: 800; font-size: 2.4rem; letter-spacing: -0.03em; }
+  .price .per { color: var(--muted); font-size: 0.9rem; }
+  .plan .sub { font-size: 0.82rem; margin-top: -6px; }
+  .feat { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 10px; align-content: start; }
+  .feat li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 0.93rem; }
+  .feat li::before { content: ""; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--good-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%2317835A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
+  .fine { font-size: 0.82rem; color: var(--muted); margin-top: 18px; }
+
+  /* ---------- Paneli i institucionit ---------- */
+  .dash-top { display: grid; gap: 6px; max-width: 380px; margin-bottom: 18px; }
+  .dash-top label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  .live { display: grid; gap: 18px; background: var(--deep); color: var(--deep-fg); border-radius: var(--r); padding: 22px; margin-bottom: 28px; align-items: center; }
+  @media (min-width: 860px) { .live { grid-template-columns: 1fr 1.4fr auto; } }
+  .live .k { color: color-mix(in srgb, var(--deep-fg) 65%, transparent); }
+  .live .big { font-size: clamp(2.6rem, 8vw, 3.6rem); font-weight: 600; line-height: 1.05; display: block; }
+  .live-side { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .live-side .v { font-family: var(--f-display); font-size: 1.5rem; font-weight: 700; display: block; line-height: 1.2; }
+  .live .muted { color: color-mix(in srgb, var(--deep-fg) 70%, transparent); }
+
+  .an-wrap { position: relative; }
+  .an-title { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .an-title h3 { font-size: 1.5rem; }
+  .an-body { display: grid; gap: 16px; }
+  .an-body.locked { filter: blur(6px); opacity: 0.7; user-select: none; pointer-events: none; }
+  .lock-over {
+    position: absolute; left: 50%; top: 150px; transform: translateX(-50%); width: min(92%, 440px); z-index: 5; text-align: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; display: grid; gap: 12px; justify-items: center;
+    box-shadow: 0 24px 60px -24px rgba(13, 26, 45, 0.45);
+  }
+  .lock-over h4 { font-size: 1.3rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
+  .kpi .n { font-family: var(--f-display); font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em; display: block; line-height: 1.15; }
+  .kpi .d { font-size: 0.8rem; font-weight: 600; color: var(--good); }
+  .kpi .d.bad { color: var(--accent); }
+  .an-grid { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .an-grid { grid-template-columns: 1fr 1fr; } }
+  figure { margin: 0; }
+  .chart { width: 100%; height: auto; display: block; }
+  .chart .bar { fill: var(--bar); }
+  .chart .pk { fill: var(--accent); }
+  .chart .ax { fill: var(--muted); font-size: 11px; font-family: var(--f-body); }
+  .chart .gl { stroke: var(--line); stroke-width: 1; }
+  .chart .pkl { fill: var(--ink); font-size: 12px; font-weight: 700; font-family: var(--f-body); }
+  .heat { display: grid; grid-template-columns: 34px repeat(9, minmax(0, 1fr)); gap: 4px; align-items: center; }
+  .heat .hl, .heat .dl { font-size: 0.7rem; color: var(--muted); text-align: center; font-family: var(--f-mono); }
+  .heat .dl { text-align: left; }
+  .heat .hc { height: 32px; border-radius: 6px; background: color-mix(in srgb, var(--accent) var(--p), var(--card)); border: 1px solid var(--line); }
+  .legend { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.75rem; color: var(--muted); }
+  .legend i { flex: 1; max-width: 140px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, var(--card)), var(--accent)); }
+  .insights ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .insights li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; }
+  .insights li .b { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; }
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 10px 8px; border-top: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); border-top: 0; }
+  td.num, th.num { text-align: right; font-family: var(--f-mono); }
+
+  /* ---------- Toast ---------- */
+  .toasts {
+    position: fixed; z-index: 60; left: var(--gl); right: var(--gr); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: grid; gap: 8px; justify-items: center; pointer-events: none;
+  }
+  @media (max-width: 760px) { .toasts { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+  .toast {
+    pointer-events: auto; max-width: 440px; width: 100%; background: var(--ink); color: var(--bg); padding: 12px 14px; border-radius: 12px;
+    font-size: 0.9rem; display: flex; gap: 12px; align-items: center; justify-content: space-between; box-shadow: 0 14px 40px -16px rgba(0, 0, 0, 0.5);
+  }
+  .toast button { font: inherit; font-weight: 700; background: transparent; border: 1px solid color-mix(in srgb, var(--bg) 40%, transparent); color: inherit; border-radius: 8px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  @media (prefers-reduced-motion: no-preference) {
+    .toast { animation: up .25s ease-out; }
+    @keyframes up { from { transform: translateY(10px); opacity: 0 } to { transform: none; opacity: 1 } }
+    .btn, .nav a { transition: background-color .15s, color .15s, border-color .15s; }
+  }
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="logo" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="11" style="fill: var(--accent)" />
+      <circle cx="9.5" cy="20" r="2.6" fill="#fff" fill-opacity="0.5" />
+      <circle cx="17" cy="20" r="3.2" fill="#fff" fill-opacity="0.78" />
+      <path d="M28.5 12.5v15M21 20h15" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none" />
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M14 7v10" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2 2.4" /></symbol>
+    <symbol id="i-plans" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6M3 20h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#kryefaqja" aria-label="Rradha +, kryefaqja">
+      <svg aria-hidden="true"><use href="#logo" /></svg>
+      <span class="word">Rradha<b> +</b></span>
+    </a>
+    <span class="motto">Koha jote, e kthyer.</span>
+    <nav class="nav" aria-label="Kryesore">
+      <a href="#kryefaqja" data-v="kryefaqja"><svg aria-hidden="true"><use href="#i-home" /></svg>Kryefaqja</a>
+      <a href="#rradhet" data-v="rradhet"><svg aria-hidden="true"><use href="#i-ticket" /></svg>Rradhët<span class="nb" id="nb-rradhet" hidden>0</span></a>
+      <a href="#planet" data-v="planet"><svg aria-hidden="true"><use href="#i-plans" /></svg>Planet</a>
+      <a href="#institucioni" data-v="institucioni"><svg aria-hidden="true"><use href="#i-chart" /></svg>Institucioni</a>
+    </nav>
+    <a class="bell" href="#rradhet" aria-label="Njoftimet"><svg aria-hidden="true"><use href="#i-bell" /></svg><span class="bn" id="bn-bell" hidden>0</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= KRYEFAQJA ================= -->
+  <section id="v-kryefaqja" class="view">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Sistemi i radhës për institucionet</p>
+        <h1>Koha jote, <em>e kthyer.</em></h1>
+        <p class="lead">Merr numrin nga telefoni dhe shko në sportel vetëm kur vjen radha jote. Rradha + të njofton në kohë, ndërsa ti bën punët e tua.</p>
+        <div class="cta">
+          <button class="btn primary" type="button" data-go="merr">Merr rradhë tani</button>
+          <a class="btn" href="#planet">Shiko planet</a>
+        </div>
+        <div class="queueline" aria-hidden="true">
+          <span class="desk"></span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="plus">+</span>
+        </div>
+      </div>
+
+      <div>
+        <article class="ticket" id="demo-ticket" aria-label="Shembull bilete live">
+          <div class="main">
+            <div class="t-head">
+              <div><h3>Gjendja Civile</h3><p class="muted">Çertifikatë familjare</p></div>
+              <span class="pill ok">Live</span>
+            </div>
+            <div class="t-stats">
+              <div><span class="k">Po shërbehet</span><span class="v mono" data-d="serving"></span></div>
+              <div><span class="k">Para teje</span><span class="v" data-d="ahead"></span></div>
+              <div><span class="k">Pritja</span><span class="v" data-d="eta"></span></div>
+            </div>
+            <div class="track" data-d="track"></div>
+          </div>
+          <div class="stub"><span class="k">Numri yt</span><strong class="num" data-d="num"></strong><span class="ctr">Sporteli 2</span></div>
+        </article>
+        <div class="bubble" id="demo-bubble">
+          <svg aria-hidden="true"><use href="#logo" /></svg>
+          <div><b data-d="bt">Njoftimi vjen kur të mbeten 3 para teje</b><span data-d="bx">Deri atëherë ti bën punët e tua.</span></div>
+        </div>
+        <p class="demo-note muted">Shembull që lëviz live. Numrat janë simulim.</p>
+      </div>
+    </div>
+
+    <div class="strip" aria-label="Gjendja tani">
+      <div><span class="n" id="s-people">0</span><span class="l">Njerëz në pritje tani</span></div>
+      <div><span class="n" id="s-avg">0 min</span><span class="l">Pritja mesatare e vlerësuar</span></div>
+      <div><span class="n" id="s-inst">0</span><span class="l">Institucione në demo</span></div>
+    </div>
+
+    <div class="sec" id="merr">
+      <h2>Zgjidh institucionin</h2>
+      <p class="lead">Shiko sa njerëz presin tani, zgjidh shërbimin dhe merr numrin tënd.</p>
+      <div class="insts" id="insts"></div>
+      <p class="fine">Institucionet janë shembuj për demonstrim, pa lidhje me zyra reale.</p>
+    </div>
+
+    <div class="sec">
+      <h2>Si funksionon</h2>
+      <div class="steps">
+        <div class="step"><span class="no">01</span><h3>Merr numrin</h3><p>Zgjidh institucionin dhe shërbimin nga telefoni. Numri yt ruhet menjëherë.</p></div>
+        <div class="step"><span class="no">02</span><h3>Bëj punët e tua</h3><p>Rradha + ndjek radhën për ty dhe të tregon sa njerëz kanë mbetur para teje.</p></div>
+        <div class="step"><span class="no">03</span><h3>Shko kur të njoftohesh</h3><p>Kur të vijë koha, merr njoftim dhe shko direkt te sporteli që të caktohet.</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="feat-grid">
+        <div>
+          <h2>Njoftimet që të lirojnë nga pritja</h2>
+          <p class="lead">Ti vendos kur do të njoftohesh. Sa më larg të jesh, aq më herët vendos pragun.</p>
+          <ul class="feat-list">
+            <li><b>Pragu yt</b><span>Zgjidh të njoftohesh kur kanë mbetur 1 deri në 10 njerëz para teje.</span></li>
+            <li><b>Push, email ose SMS</b><span>Push dhe email janë falas. SMS kushton 5 lekë për njoftim, ose është pa limit për anëtarët.</span></li>
+            <li><b>Shtyje radhën</b><span>Të doli diçka në rrugë? Anëtarët e shtyjnë radhën me 2 pozita pa e humbur numrin.</span></li>
+          </ul>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="push"><svg><use href="#logo" /></svg><div><b>Rradha +</b><span>Edhe 3 para teje. Nisu drejt Gjendjes Civile.</span></div><time>10:42</time></div>
+          <div class="push"><svg><use href="#logo" /></svg><div><b>Rradha +</b><span>Je i radhës së ardhshme. Numri yt: A-047.</span></div><time>10:49</time></div>
+          <div class="push"><svg><use href="#logo" /></svg><div><b>Rradha +</b><span>Radha jote. Sporteli 2 të pret.</span></div><time>10:53</time></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RRADHËT ================= -->
+  <section id="v-rradhet" class="view" hidden>
+    <header class="sec-head">
+      <h2>Rradhët e mia</h2>
+      <p class="lead">Ndiq numrat live dhe vendos si do të njoftohesh.</p>
+    </header>
+    <div class="two">
+      <div class="stack">
+        <div id="tickets" class="stack"></div>
+        <div class="wallet" aria-label="Përmbledhje">
+          <div><span class="k">Kohë e kursyer</span><span class="n" id="st-saved">0 min</span></div>
+          <div><span class="k">Rradhë të kryera</span><span class="n" id="st-done">0</span></div>
+          <div><span class="k">Shpenzuar SMS</span><span class="n" id="st-spent">0 L</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="head-row"><h3>Njoftimet</h3><span class="pill" id="notes-count">0</span></div>
+        <ul class="notes" id="notes"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLANET ================= -->
+  <section id="v-planet" class="view" hidden>
+    <header class="sec-head">
+      <h2>Planet</h2>
+      <p class="lead">Rradha + është falas për ta provuar. Paguan vetëm kur do më shumë.</p>
+    </header>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Për kë">
+        <button type="button" data-aud="qytetare" aria-pressed="true">Qytetarë</button>
+        <button type="button" data-aud="institucione" aria-pressed="false">Institucione</button>
+      </div>
+      <div class="seg" role="group" aria-label="Faturimi">
+        <button type="button" data-bill="mujor" aria-pressed="true">Mujor</button>
+        <button type="button" data-bill="vjetor" aria-pressed="false">Vjetor <small>−20%</small></button>
+      </div>
+    </div>
+    <div id="plans" class="plans"></div>
+    <p class="fine">Demo: zgjedhja e planit nuk kryen pagesë reale dhe nuk ruan të dhëna personale.</p>
+  </section>
+
+  <!-- ================= INSTITUCIONI ================= -->
+  <section id="v-institucioni" class="view" hidden>
+    <header class="sec-head">
+      <h2>Paneli i institucionit</h2>
+      <p class="lead">Ndiq radhën live dhe thirr numrin tjetër. Analizat e thelluara hapen me Premium.</p>
+    </header>
+    <div class="dash-top">
+      <label for="dash-inst">Institucioni</label>
+      <select id="dash-inst"></select>
+    </div>
+    <div class="live" id="live"></div>
+    <div class="an-wrap" id="analytics"></div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="brand"><svg aria-hidden="true" style="width:30px;height:30px"><use href="#logo" /></svg><span class="word" style="font-size:1.15rem">Rradha<b> +</b></span></div>
+  <p>Koha jote, e kthyer. Prototip demo: institucionet, numrat dhe pagesat janë simuluar.</p>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- Ndihmës ----------
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('rradha:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('rradha:' + k, JSON.stringify(v)); } catch (e) { /* pa ruajtje */ } }
+  };
+  const nf = new Intl.NumberFormat('sq-AL');
+  const lek = n => nf.format(n) + ' L';
+  const pad = n => String(n).padStart(3, '0');
+  const hhmm = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+
+  // ---------- Të dhënat (simulim) ----------
+  const INST = [
+    { id: 'gjendja', emri: 'Gjendja Civile', njesia: 'Njësia nr. 5', pre: 'A', sportele: 4, koha: 4, sherbime: ['Çertifikatë familjare', 'Letërnjoftim', 'Ndryshim adrese'] },
+    { id: 'poliklinika', emri: 'Poliklinika e Qendrës', njesia: 'Mjeku i familjes', pre: 'B', sportele: 5, koha: 6, sherbime: ['Vizitë e planifikuar', 'Analiza gjaku', 'Vaksinim'] },
+    { id: 'posta', emri: 'Zyra Postare', njesia: 'Dega Qendër', pre: 'C', sportele: 3, koha: 3, sherbime: ['Dërgesë', 'Pagesë faturash', 'Pension'] },
+    { id: 'kadastra', emri: 'Zyra e Kadastrës', njesia: 'Zyra Rajonale', pre: 'D', sportele: 4, koha: 9, sherbime: ['Certifikatë pronësie', 'Hipotekë', 'Hartë kadastrale'] },
+    { id: 'taksat', emri: 'Sporteli i Taksave', njesia: 'Bashkia', pre: 'E', sportele: 3, koha: 5, sherbime: ['Taksa vendore', 'Tarifa e pastrimit', 'Gjoba'] }
+  ];
+  INST.forEach(i => {
+    i.serving = 15 + Math.floor(Math.random() * 40);
+    i.issued = i.serving + 7 + Math.floor(Math.random() * 9);
+  });
+  const instById = id => INST.find(i => i.id === id);
+  const label = (i, n) => i.pre + '-' + pad(n);
+  const counterOf = (i, n) => 'Sporteli ' + ((n % i.sportele) + 1);
+  const waiting = i => i.issued - i.serving;
+  const etaMin = (i, a) => Math.max(1, Math.round(a * i.koha / i.sportele));
+
+  const CAP = { falas: 1, anetar: 3 };
+  const S = {
+    plan: store.get('plan', 'falas'),
+    instPlan: store.get('instPlan', 'baze'),
+    spent: store.get('spent', 0),
+    saved: store.get('saved', 0),
+    done: store.get('done', 0),
+    billing: 'mujor',
+    aud: 'qytetare',
+    tickets: [],
+    notes: [],
+    unread: 0,
+    uid: 0,
+    dash: INST[0].id
+  };
+
+  // ---------- Toast ----------
+  function toast(msg, act) {
+    const box = $('#toasts');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    const sp = document.createElement('span');
+    sp.textContent = msg;
+    el.append(sp);
+    if (act) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = act.label;
+      b.addEventListener('click', () => { act.fn(); el.remove(); });
+      el.append(b);
+    }
+    box.append(el);
+    while (box.children.length > 3) box.firstChild.remove();
+    setTimeout(() => el.remove(), 6500);
+  }
+
+  // ---------- Router me hash ----------
+  const VIEWS = ['kryefaqja', 'rradhet', 'planet', 'institucioni'];
+  function go(v) { if (location.hash === '#' + v) route(); else location.hash = v; }
+  function route() {
+    let v = location.hash.slice(1);
+    if (VIEWS.indexOf(v) < 0) v = 'kryefaqja';
+    VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
+    $$('.nav a').forEach(a => {
+      if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (v === 'rradhet') { S.unread = 0; renderNotes(); updateBadges(); }
+    if (v === 'planet') renderPlans();
+    if (v === 'institucioni') renderDash();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  function toMerr() {
+    if (!$('#v-kryefaqja').hidden) { $('#merr').scrollIntoView({ behavior: 'smooth' }); }
+    else { location.hash = 'kryefaqja'; setTimeout(() => $('#merr').scrollIntoView(), 60); }
+  }
+
+  // ---------- Badges ----------
+  function activeTickets() { return S.tickets.filter(t => t.status === 'active' || t.status === 'called'); }
+  function updateBadges() {
+    const n = activeTickets().length;
+    const nb = $('#nb-rradhet'); nb.textContent = n; nb.hidden = n === 0;
+    const bn = $('#bn-bell'); bn.textContent = S.unread; bn.hidden = S.unread === 0;
+  }
+  function updateStats() {
+    $('#st-saved').textContent = S.saved + ' min';
+    $('#st-done').textContent = String(S.done);
+    $('#st-spent').textContent = lek(S.spent);
+  }
+
+  // ---------- Bileta ----------
+  const ahead = t => Math.max(0, t.num - instById(t.inst).serving - 1);
+
+  function trackHTML(a) {
+    const n = Math.min(a, 8);
+    let h = '<span class="desk" title="Sporteli"></span>';
+    for (let k = 0; k < n; k++) h += '<i class="dot"></i>';
+    if (a > 8) h += '<span class="more">+' + (a - 8) + '</span>';
+    return h + '<span class="you">Ti</span>';
+  }
+
+  function ticketHTML(t) {
+    const i = instById(t.inst);
+    const called = t.status === 'called';
+    const member = S.plan === 'anetar';
+    let body;
+    if (called) {
+      body = '<div class="callout"><strong>Shko te ' + counterOf(i, t.num) + '</strong><span>' + i.emri + ' po të pret. Numri yt është thirrur.</span></div>' +
+        '<div class="actions"><button class="btn primary" type="button" data-act="arrive">Jam në sportel</button><button class="btn quiet" type="button" data-act="cancel">Nuk vij</button></div>';
+    } else {
+      body = '<div class="t-stats">' +
+        '<div><span class="k">Po shërbehet</span><span class="v mono" data-b="serving"></span></div>' +
+        '<div><span class="k">Para teje</span><span class="v" data-b="ahead"></span></div>' +
+        '<div><span class="k">Pritja</span><span class="v" data-b="eta"></span></div></div>' +
+        '<div class="track" data-b="track"></div>' +
+        '<div class="ctl">' +
+        '<label class="rng" for="th-' + t.id + '">Njofto kur kanë mbetur <b data-b="thv">' + t.threshold + '</b> para meje</label>' +
+        '<input id="th-' + t.id + '" type="range" min="1" max="10" value="' + t.threshold + '" data-th>' +
+        '<div class="chips" role="group" aria-label="Kanalet e njoftimit">' +
+        '<label class="chip"><input type="checkbox" data-ch="push"' + (t.ch.push ? ' checked' : '') + '> Push</label>' +
+        '<label class="chip"><input type="checkbox" data-ch="sms"' + (t.ch.sms ? ' checked' : '') + '> SMS <small>' + (member ? 'pa limit' : '5 L') + '</small></label>' +
+        '<label class="chip"><input type="checkbox" data-ch="email"' + (t.ch.email ? ' checked' : '') + '> Email</label></div>' +
+        '<div class="actions"><button class="btn" type="button" data-act="postpone">Shtyje me 2 pozita' + (member ? '' : ' <span class="lock">Anëtar</span>') + '</button>' +
+        '<button class="btn quiet" type="button" data-act="cancel">Anulo</button></div></div>';
+    }
+    return '<article class="ticket' + (called ? ' called' : '') + '" data-tid="' + t.id + '">' +
+      '<div class="main"><div class="t-head"><div><h3>' + i.emri + '</h3><p class="muted">' + t.service + '</p></div>' +
+      '<span class="pill' + (called ? ' go' : '') + '">' + (called ? 'Radha jote' : 'Në pritje') + '</span></div>' + body + '</div>' +
+      '<div class="stub"><span class="k">Numri yt</span><strong class="num">' + label(i, t.num) + '</strong><span class="ctr">' + (called ? counterOf(i, t.num) : '&nbsp;') + '</span></div></article>';
+  }
+
+  function fillTicket(card, t) {
+    const i = instById(t.inst);
+    const a = ahead(t);
+    const set = (k, v) => { const el = card.querySelector('[data-b="' + k + '"]'); if (el && el.textContent !== v) el.textContent = v; };
+    set('serving', label(i, i.serving));
+    set('ahead', String(a));
+    set('eta', a === 0 ? 'Tani' : '~' + etaMin(i, a) + ' min');
+    set('thv', String(t.threshold));
+    const tr = card.querySelector('[data-b="track"]');
+    if (tr && tr.dataset.k !== String(a)) { tr.dataset.k = String(a); tr.innerHTML = trackHTML(a); }
+  }
+
+  function renderTickets() {
+    const box = $('#tickets');
+    const list = activeTickets();
+    if (!list.length) {
+      box.innerHTML = '<div class="empty"><h3>Nuk ke asnjë rradhë aktive</h3><p class="muted">Zgjidh një institucion dhe merr numrin. Njoftimet fillojnë menjëherë.</p><button class="btn primary" type="button" data-go="merr">Merr rradhë</button></div>';
+    } else {
+      box.innerHTML = list.map(ticketHTML).join('');
+      $$('.ticket', box).forEach(card => fillTicket(card, S.tickets.find(t => t.id === Number(card.dataset.tid))));
+    }
+    updateBadges();
+  }
+  function updateTickets() {
+    $$('#tickets .ticket').forEach(card => {
+      const t = S.tickets.find(x => x.id === Number(card.dataset.tid));
+      if (t && t.status === 'active') fillTicket(card, t);
+    });
+  }
+
+  function takeTicket(instId, service) {
+    const i = instById(instId);
+    if (activeTickets().length >= CAP[S.plan]) {
+      toast('Plani Falas lejon 1 rradhë aktive. Anëtarët kanë deri në 3.', { label: 'Planet', fn: () => go('planet') });
+      return;
+    }
+    if (activeTickets().some(t => t.inst === instId)) { toast('Ke tashmë një rradhë në ' + i.emri + '.'); return; }
+    i.issued += 1;
+    const t = {
+      id: ++S.uid, inst: instId, service, num: i.issued, status: 'active', threshold: 3, n0: false, n1: false,
+      ch: { push: true, sms: false, email: false }, ahead0: i.issued - 1 - i.serving
+    };
+    S.tickets.push(t);
+    addNote({ title: 'Rradha u mor', text: label(i, t.num) + ' në ' + i.emri + '. Do të njoftohesh kur të vijë koha.', chans: ['Në aplikacion'], cost: 0 });
+    renderTickets();
+    go('rradhet');
+  }
+
+  function addNote(n) {
+    n.time = new Date();
+    S.notes.unshift(n);
+    if (S.notes.length > 40) S.notes.pop();
+    S.unread += 1;
+    renderNotes();
+    updateBadges();
+  }
+
+  function notify(t, kind) {
+    const i = instById(t.inst);
+    const a = ahead(t);
+    let title, text;
+    if (kind === 'near') { title = 'Edhe ' + a + ' para teje'; text = 'Nisu drejt ' + i.emri + '. Numri yt është ' + label(i, t.num) + '.'; }
+    else if (kind === 'next') { title = 'Je i radhës së ardhshme'; text = 'Po shërbehet ' + label(i, i.serving) + '. ' + i.emri + ' të pret.'; }
+    else { title = 'Radha jote'; text = label(i, t.num) + ', ' + counterOf(i, t.num) + ' në ' + i.emri + '.'; }
+    const chans = [];
+    if (t.ch.push) chans.push('Push');
+    if (t.ch.email) chans.push('Email');
+    let cost = 0;
+    if (t.ch.sms) {
+      chans.push('SMS');
+      if (S.plan === 'falas') { cost = 5; S.spent += 5; store.set('spent', S.spent); updateStats(); }
+    }
+    if (!chans.length) chans.push('Në aplikacion');
+    addNote({ title, text, chans, cost, kind });
+    toast(title + '. ' + text);
+  }
+
+  function renderNotes() {
+    const ul = $('#notes');
+    $('#notes-count').textContent = String(S.notes.length);
+    if (!S.notes.length) { ul.innerHTML = '<li class="muted" style="padding:8px 0">Njoftimet do të shfaqen këtu kur të marrësh një rradhë.</li>'; return; }
+    ul.innerHTML = S.notes.map(n => '<li class="note"><span class="ic"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><div><b>' + n.title + '</b><p>' + n.text + '</p>' +
+      '<div class="meta"><span>' + hhmm(n.time) + '</span>' + n.chans.map(c => '<span class="pill">' + c + '</span>').join('') +
+      (n.cost ? '<span class="pill go">−' + n.cost + ' L</span>' : '') + '</div></div></li>').join('');
+  }
+
+  function evaluateTickets() {
+    let structural = false;
+    S.tickets.forEach(t => {
+      if (t.status !== 'active') return;
+      const i = instById(t.inst);
+      if (i.serving >= t.num) { t.status = 'called'; notify(t, 'turn'); structural = true; return; }
+      const a = ahead(t);
+      if (!t.n1 && a <= t.threshold) { t.n1 = true; notify(t, 'near'); }
+      if (!t.n0 && a === 0) { t.n0 = true; notify(t, 'next'); }
+    });
+    return structural;
+  }
+
+  function arrive(tid) {
+    const t = S.tickets.find(x => x.id === tid); if (!t) return;
+    const i = instById(t.inst);
+    const mins = Math.round(t.ahead0 * i.koha / i.sportele);
+    t.status = 'done';
+    S.tickets = S.tickets.filter(x => x.id !== tid);
+    S.saved += mins; S.done += 1;
+    store.set('saved', S.saved); store.set('done', S.done);
+    toast('Faleminderit. Ke kursyer rreth ' + mins + ' min në këmbë.');
+    renderTickets(); updateStats();
+  }
+  function cancelTicket(tid) {
+    S.tickets = S.tickets.filter(x => x.id !== tid);
+    toast('Rradha u anulua.');
+    renderTickets();
+  }
+  function postpone(tid) {
+    const t = S.tickets.find(x => x.id === tid); if (!t || t.status !== 'active') return;
+    if (S.plan !== 'anetar') { toast('Shtyrja e radhës është për anëtarët.', { label: 'Planet', fn: () => go('planet') }); return; }
+    const i = instById(t.inst);
+    t.num += 2;
+    if (t.num > i.issued) i.issued = t.num;
+    t.n0 = false; t.n1 = false;
+    toast('Radha u shty me 2 pozita. Numri i ri: ' + label(i, t.num) + '.');
+    renderTickets();
+  }
+
+  // ---------- Kartat e institucioneve ----------
+  function renderInstCards() {
+    $('#insts').innerHTML = INST.map(i =>
+      '<article class="inst" data-i="' + i.id + '"><header><div><h3>' + i.emri + '</h3><p class="muted">' + i.njesia + '</p></div><span class="pill ok">Hapur</span></header>' +
+      '<div class="inst-stats"><div><span class="k">Në pritje</span><span class="v" data-c="wait"></span></div><div><span class="k">Pritja</span><span class="v" data-c="eta"></span></div></div>' +
+      '<div><label class="k" for="sel-' + i.id + '" style="margin-bottom:6px">Shërbimi</label><select id="sel-' + i.id + '">' + i.sherbime.map(s => '<option>' + s + '</option>').join('') + '</select></div>' +
+      '<button class="btn primary block" type="button" data-take="' + i.id + '">Merr rradhë</button></article>').join('');
+  }
+  function updateInstCards() {
+    INST.forEach(i => {
+      const card = $('.inst[data-i="' + i.id + '"]'); if (!card) return;
+      const w = waiting(i);
+      $('[data-c="wait"]', card).textContent = String(w);
+      $('[data-c="eta"]', card).textContent = '~' + etaMin(i, w) + ' min';
+    });
+  }
+  function updateStrip() {
+    const people = INST.reduce((s, i) => s + waiting(i), 0);
+    const avg = Math.round(INST.reduce((s, i) => s + etaMin(i, waiting(i)), 0) / INST.length);
+    $('#s-people').textContent = String(people);
+    $('#s-avg').textContent = avg + ' min';
+    $('#s-inst').textContent = String(INST.length);
+  }
+
+  // ---------- Demo në hero ----------
+  const demo = { num: 0 };
+  function updateDemo() {
+    const i = INST[0];
+    if (!demo.num || i.serving >= demo.num) demo.num = i.serving + 8;
+    const a = Math.max(0, demo.num - i.serving - 1);
+    const root = $('#demo-ticket');
+    const set = (k, v) => { const el = $('[data-d="' + k + '"]', root); if (el && el.textContent !== v) el.textContent = v; };
+    set('serving', label(i, i.serving)); set('ahead', String(a)); set('eta', a === 0 ? 'Tani' : '~' + etaMin(i, a) + ' min'); set('num', label(i, demo.num));
+    const tr = $('[data-d="track"]', root);
+    if (tr.dataset.k !== String(a)) { tr.dataset.k = String(a); tr.innerHTML = trackHTML(a); }
+    const b = $('#demo-bubble');
+    const on = a <= 3;
+    b.classList.toggle('on', on);
+    $('[data-d="bt"]', b).textContent = on ? 'Edhe ' + a + ' para teje' : 'Njoftimi vjen kur të mbeten 3 para teje';
+    $('[data-d="bx"]', b).textContent = on ? 'Nisu drejt Gjendjes Civile. Numri yt është ' + label(i, demo.num) + '.' : 'Deri atëherë ti bën punët e tua.';
+  }
+
+  // ---------- Planet ----------
+  function planPrice(base) {
+    if (!base) return { amt: '0 L', per: '/ gjithmonë', sub: '' };
+    if (S.billing === 'vjetor') {
+      const m = Math.round(base * 0.8);
+      return { amt: lek(m), per: '/ muaj', sub: 'Faturuar ' + lek(m * 12) + ' në vit' };
+    }
+    return { amt: lek(base), per: '/ muaj', sub: '' };
+  }
+  function planCard(p) {
+    const pr = planPrice(p.base);
+    return '<article class="plan' + (p.hot ? ' hot' : '') + '"><div class="p-top"><h3>' + p.name + '</h3>' + (p.hot ? '<span class="pill go">Më i zgjedhuri</span>' : '') + '</div>' +
+      '<p class="muted">' + p.tag + '</p><p class="price"><span class="amt">' + (p.custom ? 'Me ofertë' : pr.amt) + '</span><span class="per">' + (p.custom ? '' : pr.per) + '</span></p>' +
+      '<p class="sub muted">' + (pr.sub || '&nbsp;') + '</p>' +
+      '<ul class="feat">' + p.f.map(x => '<li>' + x + '</li>').join('') + '</ul>' + p.btn + '</article>';
+  }
+  function renderPlans() {
+    const cur = S.plan, icur = S.instPlan;
+    let cards;
+    if (S.aud === 'qytetare') {
+      cards = [
+        { name: 'Falas', tag: 'Për kur ke nevojë rrallë.', base: 0, f: ['1 rradhë aktive njëkohësisht', 'Njoftime push dhe email pa pagesë', 'SMS me 5 L për njoftim (pagesë mikro)', 'Historik i kohës së kursyer'],
+          btn: cur === 'falas' ? '<button class="btn block" disabled>Plani yt</button>' : '<button class="btn block" type="button" data-plan="falas">Kalo te Falas</button>' },
+        { name: 'Anëtar', tag: 'Më pak se një kafe në muaj.', base: 99, hot: true, f: ['Deri në 3 rradhë njëkohësisht', 'SMS pa limit', 'Shtyje radhën me 2 pozita', 'Mbështetje me përparësi'],
+          btn: cur === 'anetar' ? '<button class="btn block" disabled>Plani yt</button>' : '<button class="btn primary block" type="button" data-plan="anetar">Bëhu anëtar</button>' }
+      ];
+    } else {
+      cards = [
+        { name: 'Bazë', tag: 'Për të nisur rradhën digjitale.', base: 0, f: ['Rradhë digjitale për të gjitha shërbimet', 'Paneli live me thirrjen e numrit tjetër', 'Njoftime automatike për qytetarët', 'Pamje e thjeshtë e ditës'],
+          btn: icur === 'baze' ? '<button class="btn block" disabled>Plani juaj</button>' : '<button class="btn block" type="button" data-iplan="baze">Kalo te Bazë</button>' },
+        { name: 'Premium', tag: 'Analiza për të vendosur me të dhëna.', base: 4900, hot: true, f: ['Pritja sipas orës dhe harta e nxehtësisë', 'Rekomandime për personelin', 'Treguesit e mosprezantimit dhe kënaqësisë', 'Raport sipas shërbimit'],
+          btn: icur === 'premium' ? '<button class="btn block" disabled>Plani juaj</button>' : '<button class="btn primary block" type="button" data-iplan="premium">Aktivizo Premium</button>' },
+        { name: 'Rrjet', tag: 'Për institucione me shumë degë.', base: 0, custom: true, f: ['Të gjitha degët në një panel', 'Lidhje me sistemet ekzistuese', 'Trajnim i stafit', 'Kontratë dhe fatura sipas nevojës'],
+          btn: '<button class="btn block" type="button" data-contact>Na kontakto</button>' }
+      ];
+    }
+    $('#plans').innerHTML = cards.map(planCard).join('');
+    $$('[data-aud]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aud === S.aud)));
+    $$('[data-bill]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bill === S.billing)));
+  }
+
+  // ---------- Paneli i institucionit ----------
+  function seeded(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seedOf(str) { let h = 2166136261; for (let k = 0; k < str.length; k++) { h ^= str.charCodeAt(k); h = Math.imul(h, 16777619); } return h >>> 0; }
+  const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16];
+  const BASE = [0.55, 0.9, 1.25, 1.05, 0.8, 1.0, 1.15, 0.85, 0.6];
+  const DAYS = ['Hën', 'Mar', 'Mër', 'Enj', 'Pre'];
+  const DAYF = [1.15, 1.0, 1.05, 0.95, 0.8];
+  const hh = h => String(h).padStart(2, '0');
+
+  function analytics(i) {
+    const r = seeded(seedOf(i.id));
+    const scale = i.koha * 3.2;
+    const hours = BASE.map(b => Math.round(scale * b * (0.9 + r() * 0.25)));
+    const grid = DAYF.map(df => BASE.map(b => Math.round(scale * b * df * (0.85 + r() * 0.3))));
+    const avg = Math.round(hours.reduce((s, v) => s + v, 0) / hours.length);
+    const served = Math.round(150 + r() * 220);
+    return {
+      hours, grid, avg, served,
+      noShow: (3 + r() * 5).toFixed(1),
+      sat: (4.1 + r() * 0.6).toFixed(1),
+      dAvg: 2 + Math.round(r() * 9),
+      dServed: 3 + Math.round(r() * 8)
+    };
+  }
+
+  function barSVG(vals, peak) {
+    const W = 420, H = 230, L = 36, R = 8, T = 22, B = 28;
+    const max = Math.max(10, Math.ceil(Math.max.apply(null, vals) / 10) * 10);
+    const bw = (W - L - R) / vals.length;
+    const y = v => T + (H - T - B) * (1 - v / max);
+    let s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Pritja mesatare sipas orës">';
+    [0, 0.5, 1].forEach(f => {
+      const v = Math.round(max * f);
+      s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="ax" x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+    });
+    vals.forEach((v, k) => {
+      const x = L + k * bw + bw * 0.16, w = bw * 0.68;
+      s += '<rect class="bar' + (k === peak ? ' pk' : '') + '" x="' + x.toFixed(1) + '" y="' + y(v).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + (H - B - y(v)).toFixed(1) + '" rx="4"/>';
+      s += '<text class="ax" x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle">' + hh(HOURS[k]) + '</text>';
+      if (k === peak) s += '<text class="pkl" x="' + (x + w / 2).toFixed(1) + '" y="' + (y(v) - 7).toFixed(1) + '" text-anchor="middle">' + v + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function heatHTML(grid) {
+    const flat = [].concat.apply([], grid);
+    const mx = Math.max.apply(null, flat), mn = Math.min.apply(null, flat);
+    let h = '<div class="heat" role="img" aria-label="Harta e nxehtësisë sipas ditës dhe orës"><span></span>' + HOURS.map(x => '<span class="hl">' + hh(x) + '</span>').join('');
+    grid.forEach((row, d) => {
+      h += '<span class="dl">' + DAYS[d] + '</span>' + row.map((v, k) => {
+        const p = Math.round(12 + (v - mn) / ((mx - mn) || 1) * 78);
+        return '<span class="hc" title="' + DAYS[d] + ' ' + hh(HOURS[k]) + ':00, ' + v + ' min" style="--p:' + p + '%"></span>';
+      }).join('');
+    });
+    return h + '</div><div class="legend"><span>Më pak</span><i></i><span>Më shumë pritje</span></div>';
+  }
+
+  function liveHTML(i) {
+    return '<div><span class="k">Po shërbehet</span><strong class="big mono" data-l="serv"></strong><span class="muted" data-l="ctr"></span></div>' +
+      '<div class="live-side"><div><span class="k">Në pritje</span><b class="v" data-l="wait"></b></div><div><span class="k">Pritja</span><b class="v" data-l="eta"></b></div><div><span class="k">Sportele</span><b class="v">' + i.sportele + '</b></div></div>' +
+      '<button class="btn primary" type="button" data-call="' + i.id + '">Thirr tjetrin</button>';
+  }
+  function updateDashLive() {
+    const live = $('#live'); if (!live || $('#v-institucioni').hidden) return;
+    const i = instById(S.dash);
+    const set = (k, v) => { const el = $('[data-l="' + k + '"]', live); if (el && el.textContent !== v) el.textContent = v; };
+    set('serv', label(i, i.serving)); set('ctr', counterOf(i, i.serving)); set('wait', String(waiting(i))); set('eta', '~' + etaMin(i, waiting(i)) + ' min');
+  }
+
+  function renderDash() {
+    const sel = $('#dash-inst');
+    if (!sel.options.length) {
+      sel.innerHTML = INST.map(i => '<option value="' + i.id + '">' + i.emri + ' · ' + i.njesia + '</option>').join('');
+    }
+    sel.value = S.dash;
+    const i = instById(S.dash);
+    $('#live').innerHTML = liveHTML(i);
+    updateDashLive();
+
+    const A = analytics(i);
+    const peak = A.hours.indexOf(Math.max.apply(null, A.hours));
+    const quiet = A.hours.indexOf(Math.min.apply(null, A.hours));
+    const est = Math.min(40, Math.round((A.hours[peak] - A.avg) / A.hours[peak] * 100 * 1.1));
+    const premium = S.instPlan === 'premium';
+    const rows = i.sherbime.map((s, k) => '<tr><td>' + s + '</td><td class="num">' + Math.round(A.avg * (0.8 + k * 0.2)) + ' min</td><td class="num">' + Math.round(A.served * [0.5, 0.3, 0.2][k]) + '</td></tr>').join('');
+    $('#analytics').innerHTML =
+      '<div class="an-title"><h3>Analiza të thelluara</h3><span class="pill go">Premium</span><span class="muted" style="font-size:.85rem">Të dhëna demo për ditën e sotme</span></div>' +
+      '<div class="an-body' + (premium ? '' : ' locked') + '"' + (premium ? '' : ' inert aria-hidden="true"') + '>' +
+      '<div class="kpis">' +
+      '<div class="kpi"><span class="k">Pritja mesatare</span><span class="n">' + A.avg + ' min</span><span class="d">−' + A.dAvg + '% nga java e kaluar</span></div>' +
+      '<div class="kpi"><span class="k">Të shërbyer</span><span class="n">' + A.served + '</span><span class="d">+' + A.dServed + '% nga java e kaluar</span></div>' +
+      '<div class="kpi"><span class="k">Mosprezantime</span><span class="n">' + A.noShow + '%</span><span class="d bad">Numra të thirrur pa u paraqitur</span></div>' +
+      '<div class="kpi"><span class="k">Kënaqësia</span><span class="n">' + A.sat + ' / 5</span><span class="d">Nga vlerësimet pas shërbimit</span></div></div>' +
+      '<div class="an-grid"><figure class="panel"><figcaption>Pritja mesatare sipas orës (min)</figcaption>' + barSVG(A.hours, peak) + '</figure>' +
+      '<div class="panel"><h4>Harta e nxehtësisë, ditë dhe orë</h4>' + heatHTML(A.grid) + '</div></div>' +
+      '<div class="panel insights"><h4>Rekomandime</h4><ul>' +
+      '<li><span class="b">1</span><span>Pika e ngarkesës është ' + hh(HOURS[peak]) + ':00 deri ' + hh(HOURS[peak] + 1) + ':00, me pritje rreth ' + A.hours[peak] + ' min.</span></li>' +
+      '<li><span class="b">2</span><span>Një sportel shtesë në atë orar mund ta ulë pritjen me rreth ' + est + '%.</span></li>' +
+      '<li><span class="b">3</span><span>Ora ' + hh(HOURS[quiet]) + ':00 është më e qeta, me ' + A.hours[quiet] + ' min. Përshtatet për pushim të stafit.</span></li></ul></div>' +
+      '<div class="panel"><h4>Sipas shërbimit</h4><div class="tbl"><table><thead><tr><th>Shërbimi</th><th class="num">Pritja mesatare</th><th class="num">Të shërbyer</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+      '</div>' +
+      (premium ? '' : '<div class="lock-over"><h4>Hap analizat e thelluara</h4><p class="muted">Shiko orët me pritje më të gjatë, hartën e nxehtësisë dhe rekomandime për personelin.</p><button class="btn primary" type="button" data-iplan="premium">Aktivizo Premium (demo)</button><a class="muted" href="#planet" style="font-size:.85rem">Krahaso planet</a></div>');
+  }
+
+  // ---------- Ngjarjet ----------
+  document.addEventListener('click', function (e) {
+    const el = e.target.closest('[data-go],[data-take],[data-act],[data-plan],[data-iplan],[data-aud],[data-bill],[data-call],[data-contact]');
+    if (!el) return;
+    if (el.hasAttribute('data-go')) { toMerr(); return; }
+    if (el.dataset.take) { takeTicket(el.dataset.take, $('#sel-' + el.dataset.take).value); return; }
+    if (el.dataset.act) {
+      const card = el.closest('.ticket'); const tid = Number(card.dataset.tid);
+      if (el.dataset.act === 'arrive') arrive(tid);
+      else if (el.dataset.act === 'cancel') cancelTicket(tid);
+      else if (el.dataset.act === 'postpone') postpone(tid);
+      return;
+    }
+    if (el.dataset.plan) {
+      S.plan = el.dataset.plan; store.set('plan', S.plan);
+      toast('Plani u ndryshua në ' + (S.plan === 'anetar' ? 'Anëtar' : 'Falas') + '. Demo, pa pagesë reale.');
+      renderPlans(); renderTickets(); return;
+    }
+    if (el.dataset.iplan) {
+      S.instPlan = el.dataset.iplan; store.set('instPlan', S.instPlan);
+      toast('Plani i institucionit: ' + (S.instPlan === 'premium' ? 'Premium' : 'Bazë') + '. Demo, pa pagesë reale.');
+      renderPlans(); if (!$('#v-institucioni').hidden) renderDash(); return;
+    }
+    if (el.dataset.aud) { S.aud = el.dataset.aud; renderPlans(); return; }
+    if (el.dataset.bill) { S.billing = el.dataset.bill; renderPlans(); return; }
+    if (el.dataset.call) {
+      const i = instById(el.dataset.call);
+      if (S.tickets.some(t => t.inst === i.id && t.status === 'called')) { toast('Një qytetar është thirrur dhe po vjen në sportel.'); return; }
+      if (i.serving >= i.issued) { toast('Nuk ka njerëz në pritje.'); return; }
+      i.serving += 1;
+      afterAdvance(); return;
+    }
+    if (el.hasAttribute('data-contact')) { toast('Kërkesa u regjistrua. Do t\'ju kontaktojmë (demo).'); }
+  });
+
+  document.addEventListener('input', function (e) {
+    if (!e.target.matches('[data-th]')) return;
+    const t = S.tickets.find(x => x.id === Number(e.target.closest('.ticket').dataset.tid)); if (!t) return;
+    t.threshold = Number(e.target.value);
+    if (ahead(t) > t.threshold) t.n1 = false;
+    fillTicket(e.target.closest('.ticket'), t);
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.matches('[data-ch]')) {
+      const t = S.tickets.find(x => x.id === Number(e.target.closest('.ticket').dataset.tid)); if (!t) return;
+      t.ch[e.target.dataset.ch] = e.target.checked;
+      if (e.target.dataset.ch === 'sms' && e.target.checked && S.plan === 'falas') toast('SMS kushton 5 L për njoftim në planin Falas.');
+    }
+    if (e.target.id === 'dash-inst') { S.dash = e.target.value; renderDash(); }
+  });
+
+  // ---------- Cikli i simulimit ----------
+  function afterAdvance() {
+    const structural = evaluateTickets();
+    if (structural) renderTickets(); else updateTickets();
+    updateAll();
+  }
+  function updateAll() { updateDemo(); updateInstCards(); updateStrip(); updateDashLive(); }
+  function tick() {
+    INST.forEach(i => {
+      const holding = S.tickets.some(t => t.inst === i.id && t.status === 'called');
+      if (!holding && i.serving < i.issued && Math.random() < 0.5) i.serving += 1;
+      if (Math.random() < 0.42) i.issued += 1;
+      if (i.issued - i.serving < 4) i.issued += 2;
+    });
+    afterAdvance();
+  }
+
+  // ---------- Nisja ----------
+  renderInstCards();
+  renderTickets();
+  renderNotes();
+  updateStats();
+  updateAll();
+  route();
+  setInterval(tick, 2500);
+})();
+</script>
+
+</body>
+</html>
